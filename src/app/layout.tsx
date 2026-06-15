@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Sidebar from "@/components/sidebar";
+import Header from "@/components/header";
+import { ToastContainer } from "react-toastify";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +30,16 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <div className="flex min-h-screen overflow-hidden">
+          <Sidebar />
+
+          <div className="flex flex-col w-full overflow-hidden">
+            <Header />
+
+            <main className="flex-1 bg-[#edeff5] text-black"> {children}</main>
+            <ToastContainer position="bottom-left" autoClose={2000} />
+          </div>
+        </div>
       </body>
     </html>
   );
